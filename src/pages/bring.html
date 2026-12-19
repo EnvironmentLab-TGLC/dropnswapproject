@@ -1,0 +1,27 @@
+<!-- title: What to bring -->
+<!-- desc: What Drop & Swap Ghana hubs accept for swapping, repair and upcycling, what to keep at home, and a photo check that suggests a garment's best route. -->
+<!-- script: bring -->
+
+<style>
+.rules{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:var(--s5) 0 var(--s7)}.rules ul{margin:0;padding-left:20px}.rules li{margin:4px 0}
+.drop{display:grid;place-items:center;min-height:230px;border:2px dashed var(--accent);border-radius:var(--r3);padding:20px;text-align:center;cursor:pointer;background:var(--surface)}.drop img{max-width:100%;max-height:300px;border-radius:12px}
+.verdict{font-size:2rem;font-weight:700;color:var(--accent);margin:4px 0 8px}
+</style>
+<div class="wrap page">
+  <div class="pagehead">
+    <div><div class="crumb"><a href="index.html">Home</a> / What to bring</div><h1>What to bring, and where it goes</h1><p class="lede">Draft house rules for the pilot, to be confirmed with our partners before launch.</p></div>
+    <figure class="pic" style="margin:0"><img src="assets/img/bring-board-1600.webp" srcset="assets/img/bring-board-800.webp 800w, assets/img/bring-board-1600.webp 1600w" sizes="(max-width:860px) 100vw, 45vw" alt="A large What can I bring sign beside a hub volunteer holding folded jeans" width="1600" height="900"><figcaption class="ill">Illustration</figcaption></figure>
+  </div>
+  <div class="rules">
+    <div class="card"><h3 style="color:var(--accent)">Swap</h3><ul><li>Clean, dry and wearable</li><li>No holes or heavy stains</li><li>All sizes, including children's</li><li>Shoes and bags in good shape</li></ul></div>
+    <div class="card"><h3>Repair</h3><ul><li>Loose seams or hems</li><li>Missing buttons, broken zips</li><li>Small tears in good fabric</li></ul></div>
+    <div class="card"><h3>Upcycle</h3><ul><li>Torn or stained but strong fabric</li><li>Denim, cotton and wax print</li><li>Dated pieces with good cloth</li></ul></div>
+    <div class="card"><h3 style="color:var(--danger)">Kindly keep at home</h3><ul><li>Wet, mouldy or soiled items</li><li>Underwear and socks</li><li>Anything with pests</li></ul></div>
+  </div>
+  <section class="two">
+    <div><h2>Not sure? Show us a photo</h2><p>The helper looks at one garment and suggests its best route. A sorter at the hub makes the final call.</p>
+      <label class="drop" for="sf"><span id="sh"><b>Choose a photo</b><br><span class="muted small">One garment, laid flat, in daylight</span></span><img id="si" class="hidden" alt="Your garment"></label><input id="sf" type="file" accept="image/*" class="sr">
+      <p style="margin-top:14px"><button class="btn" id="sb" disabled>Check this garment</button></p><p class="small muted">The photo is sent to Claude for the answer and is not stored.</p></div>
+    <div class="card" id="so" aria-live="polite"><p class="muted" style="margin:0">Your suggestion appears here.</p></div>
+  </section>
+</div>

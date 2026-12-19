@@ -1,0 +1,23 @@
+<!-- title: Sell with us -->
+<!-- desc: Tailors and upcyclers in Ghana can list products made from rescued clothes, take orders, get paid directly and earn points on every sale. -->
+<!-- script: sell -->
+
+<style>
+.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin:var(--s5) 0}@media(max-width:860px){.pitch{grid-template-columns:1fr}}
+.mine{display:grid;grid-template-columns:80px 1fr auto;gap:var(--s4);align-items:center;background:var(--surface);border-radius:var(--r3);padding:var(--s3) var(--s4)}.mine img{width:80px;height:64px;border-radius:10px;object-fit:cover;background:var(--surface2)}.mine h3{margin:0 0 4px;font-size:1.05rem}.mine p{margin:0}
+@media(max-width:560px){.mine{grid-template-columns:64px 1fr}.mine .a{grid-column:1/-1}}
+.drop{display:grid;place-items:center;min-height:150px;border:2px dashed var(--accent);border-radius:var(--r3);padding:16px;text-align:center;cursor:pointer;background:var(--surface)}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.prev img{width:84px;height:64px;object-fit:cover;border-radius:10px}
+</style>
+<div class="wrap page">
+  <div class="pagehead">
+    <div><div class="crumb"><a href="index.html">Home</a> / Sell</div><h1>Turn rescued fabric into income</h1><p class="lede">List what you make from used clothes. Buyers order in the app and pay you directly. You keep the sale and earn points on every order.</p><div id="topAct"></div></div>
+    <figure class="pic" style="margin:0"><img src="assets/img/sell-maker-1600.webp" srcset="assets/img/sell-maker-800.webp 700w, assets/img/sell-maker-1600.webp 1400w" sizes="(max-width:860px) 100vw, 45vw" alt="A maker holding a patchwork denim tote and jacket while a customer photographs them" width="700" height="756" style="object-position:center 30%"><figcaption class="ill">Illustration</figcaption></figure>
+  </div>
+  <div class="pitch">
+    <div class="card"><h3>Free to list</h3><p class="muted" style="margin:0" id="commTxt">The Lab invoices a 10% commission on completed sales only. No sale, no fee.</p></div>
+    <div class="card"><h3>Paid to you directly</h3><p class="muted" style="margin:0">Buyers pay you by MoMo or on pickup. When a buyer uses points, the Lab covers that part when it settles your commission.</p></div>
+    <div class="card"><h3>Points and fabric</h3><p class="muted" style="margin:0" id="ptsTxt">Earn points on every completed sale and spend them on fabric, workshops or rewards.</p></div>
+  </div>
+  <div id="app"></div>
+</div>

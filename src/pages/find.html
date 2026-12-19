@@ -1,0 +1,36 @@
+<!-- title: Hubs map -->
+<!-- desc: Map of Drop & Swap Ghana hubs in Accra, Kumasi, Takoradi, Cape Coast and Koforidua, with services, opening times, hub director and hub lead. -->
+<!-- script: find -->
+
+<style>
+.mapwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s6);align-items:start}
+@media(max-width:900px){.mapwrap{grid-template-columns:1fr}}
+.map{background:var(--surface);border-radius:var(--r4);padding:var(--s4);position:sticky;top:90px}
+@media(max-width:900px){.map{position:static}}
+.map svg{width:100%;height:auto;display:block;max-height:70vh}
+.map .land{fill:var(--bg);stroke:var(--brand);stroke-width:2}
+.map .pin{cursor:pointer}.map .pin circle{fill:var(--accent);stroke:#fff;stroke-width:3;transition:r .2s var(--ease)}
+.map .pin:hover circle,.map .pin:focus-visible circle,.map .pin.on circle{r:15;fill:var(--brand)}
+.map .pin:focus-visible{outline:none}.map .pin:focus-visible circle{stroke:var(--stitch);stroke-width:4}
+.map text{font:600 15px "Radio Canada Big",sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.hub{display:grid;grid-template-columns:130px 1fr;gap:var(--s4);background:var(--surface);border-radius:var(--r3);overflow:hidden;scroll-margin-top:100px;transition:box-shadow .2s}
+.hub.on{box-shadow:0 0 0 3px var(--brand)}
+.hub .ph{background:var(--surface2)}.hub .ph img{width:100%;height:100%;object-fit:cover}
+.hub .bd{padding:var(--s4) var(--s4) var(--s4) 0}.hub h3{margin:2px 0 4px}.hub p{margin:4px 0;font-size:15.5px}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.ppl div{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:14.5px}.ppl b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:520px){.hub{grid-template-columns:1fr}.hub .ph{aspect-ratio:16/7}.hub .bd{padding:0 var(--s4) var(--s4)}}
+.hub.noimg{grid-template-columns:1fr}.hub.noimg .ph{display:none}.hub.noimg .bd{padding:var(--s4)}
+.list{display:flex;flex-direction:column;gap:var(--s3)}
+</style>
+<div class="wrap page">
+  <div class="crumb"><a href="index.html">Home</a> / Hubs</div>
+  <h1>Hubs near you</h1>
+  <p class="lede">Every hub has a director, a hub lead and set opening times. Tap a pin or a card for directions.</p>
+  <div class="chips" id="cityChips" role="group" aria-label="City"></div>
+  <div class="chips" id="svcChips" role="group" aria-label="Service"></div>
+  <div class="mapwrap" style="margin-top:var(--s4)">
+    <div class="map" id="map" aria-label="Map of Ghana with hub locations"></div>
+    <div><p class="small muted num" id="count" aria-live="polite"></p><div class="list" id="list"></div>
+      <div class="card" style="margin-top:var(--s5)"><h3>Know a place that could be a hub?</h3><p class="muted">Schools, churches, offices and market stalls can host one.</p><a class="btn" href="host.html">Suggest a hub</a></div></div>
+  </div>
+</div>

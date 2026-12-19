@@ -1,0 +1,14 @@
+import { api, initPage, $, $$, esc, popCount, DEMO } from "../core.js";
+await initPage();
+const [logs, hubs, makers, events] = await Promise.all([api.impact(), api.hubs(), api.makers(), api.events()]);
+const sum = k => logs.filter(l => l.kind === k).reduce((a, l) => a + l.count, 0);
+const kept = sum("dropped") + sum("swapped") + sum("repaired") + sum("remade");
+const today = new Date().toISOString().slice(0, 10);
+const items = [["Garments kept in use", kept], ["Garments repaired or remade", sum("repaired") + sum("remade")], ["Swaps held", events.filter(e => e.event_date < today).length], ["Live hubs", hubs.length], ["Makers selling", makers.length], ["People reached", sum("people")]];
+$("#st").innerHTML = items.map(([l]) => `<div class="card"><div class="big num" data-n></div>${esc(l)}</div>`).join("");
+$$("#st [data-n]").forEach((el, i) => popCount(el, items[i][1]));
+if (kept) $("#it").textContent = kept.toLocaleString("en-GB") + " garments kept in use so far";
+const by = {}; logs.filter(l => l.kind !== "people").forEach(l => by[l.city] = (by[l.city] || 0) + l.count);
+const rows = Object.entries(by).sort((a, b) => b[1] - a[1]); const mx = Math.max(1, ...rows.map(r => r[1]));
+$("#bc").innerHTML = rows.length ? rows.map(([c, v]) => `<div class="r"><span>${esc(c)}</span><div class="b" style="width:${Math.max(2, v / mx * 100)}%"></div><b class="num">${v.toLocaleString("en-GB")}</b></div>`).join("") : `<p class="muted">Counts start with the first collections.</p>`;
+if (DEMO) $("#demoNote").textContent = "Demo mode: these numbers are sample data.";

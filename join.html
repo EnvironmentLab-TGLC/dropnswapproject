@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join or sign in · Drop & Swap Ghana</title>
+<meta name="description" content="Join Drop & Swap Ghana free to earn points for clothes you drop, or sign up as a tailor or upcycler to sell in the marketplace.">
+<meta name="claude:search" content="A multi-page website and marketplace for a Ghana clothes drop, swap and upcycling network. People join, earn points for clothes dropped at hubs, browse a map of hubs with their director and lead, buy remade bags and clothing from local makers, and redeem points for credit, vouchers and perks. Makers list products and staff confirm points in a console. White pages with navy type, green buttons and photo cards, like a recycling rewards app crossed with an Etsy-style shop.">
+<meta name="theme-color" content="#0d3c87">
+<meta property="og:title" content="Join or sign in · Drop & Swap Ghana">
+<meta property="og:description" content="Join Drop & Swap Ghana free to earn points for clothes you drop, or sign up as a tailor or upcycler to sell in the marketplace.">
+<meta property="og:image" content="assets/img/swap-event-1600.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="site-h"><div class="wrap bar">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6c0-3 4-3 4 0s-4 3-4 6M6 24l9-8 9 8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Drop &amp; Swap Ghana</a>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a data-p="market" href="market.html">Marketplace</a>
+    <a data-p="find" href="find.html">Hubs</a>
+    <a data-p="rewards" href="rewards.html">Rewards</a>
+    <a data-p="swaps" href="swaps.html">Swaps</a>
+    <a data-p="sell" href="sell.html">Sell</a>
+    <a data-p="admin" href="admin.html" id="hAdmin" class="hidden">Staff</a>
+    <a class="pts hidden" id="hPts" href="rewards.html"></a>
+    <a class="btn" id="hAcct" href="join.html">Join free</a>
+  </nav>
+</div></header>
+<main id="main">
+<style>
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:start}@media(max-width:860px){.auth{grid-template-columns:1fr}.auth .pic{display:none}}
+.tabs{display:inline-flex;background:var(--surface);border-radius:999px;padding:4px;margin-bottom:var(--s4)}.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:none;cursor:pointer;font-weight:600}.tabs button[aria-selected=true]{background:var(--bg);color:var(--brand);box-shadow:0 1px 4px rgb(11 27 51/.12)}
+.rolepick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rolepick label{margin:0;border-radius:var(--r2);background:var(--surface);padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;font-weight:500}.rolepick input{width:auto;min-height:0;margin-top:4px;accent-color:var(--accent)}.rolepick b{display:block;color:var(--brand)}
+.rolepick label:has(input:checked){box-shadow:inset 0 0 0 2px var(--accent)}
+@media(max-width:480px){.rolepick{grid-template-columns:1fr}}
+</style>
+<div class="wrap page">
+  <div class="auth">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a> / Join</div>
+      <h1 id="jt">Join free</h1>
+      <div class="tabs" role="tablist"><button role="tab" id="tUp" aria-selected="true" type="button">Join</button><button role="tab" id="tIn" aria-selected="false" type="button">Sign in</button></div>
+      <form id="up" novalidate>
+        <div class="rolepick" role="radiogroup" aria-label="I am joining as">
+          <label><input type="radio" name="as" value="member" checked><span><b>A member</b><span class="small muted">Drop, swap, shop and earn points</span></span></label>
+          <label><input type="radio" name="as" value="maker"><span><b>A maker</b><span class="small muted">Tailor or upcycler who wants to sell</span></span></label>
+        </div>
+        <label for="uName">Full name</label><input id="uName" autocomplete="name" required>
+        <div class="row2"><div><label for="uPhone">Phone (WhatsApp)</label><input id="uPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 000 0000"></div><div><label for="uCity">City</label><select id="uCity"></select></div></div>
+        <label for="uEmail">Email</label><input id="uEmail" type="email" autocomplete="email" required>
+        <label for="uPass">Password</label><input id="uPass" type="password" autocomplete="new-password" minlength="8" required><p class="help">At least 8 characters.</p>
+        <div class="cbs" style="margin-top:16px"><label class="cb"><input type="checkbox" id="uOk"><span class="box"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I agree to the <a href="terms.html" target="_blank">terms</a> and <a href="privacy.html" target="_blank">privacy notice</a></label></div>
+        <p style="margin-top:20px"><button class="btn" id="upBtn">Create my account</button></p>
+      </form>
+      <form id="in" class="hidden" novalidate>
+        <label for="iEmail">Email</label><input id="iEmail" type="email" autocomplete="email" required>
+        <label for="iPass">Password</label><input id="iPass" type="password" autocomplete="current-password" required>
+        <p style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" id="inBtn">Sign in</button><button class="btn quiet" type="button" id="forgot">Forgot password?</button></p>
+      </form>
+      <div id="out" aria-live="polite"></div>
+    </div>
+    <figure class="pic" style="margin:0;aspect-ratio:4/5"><img src="assets/img/join-lab-1600.webp" alt="Young people working on upcycled denim in an upcycling lab" width="1600" height="900"><figcaption class="ill">Illustration</figcaption></figure>
+  </div>
+</div>
+</main>
+<footer class="site-f"><div class="wrap fgrid">
+  <div><b style="color:var(--brand);font-size:1.15rem">Drop &amp; Swap Ghana</b><p class="small muted" style="margin-top:8px">Drop clothes, earn points, shop what local makers remake. A pilot by the Environment &amp; Sustainable Development Lab, The GracedLife Leadership Centre (TGLC), Accra.</p><p class="small muted">Photos on this site are AI-generated illustrations until our first hubs open.</p></div>
+  <div><b>Use it</b><a href="market.html">Marketplace</a><a href="find.html">Hubs map</a><a href="bring.html">What to bring</a><a href="swaps.html">Swaps</a></div>
+  <div><b>Join in</b><a href="join.html">Join free</a><a href="sell.html">Sell with us</a><a href="rewards.html">Rewards</a><a href="host.html">Host a hub</a></div>
+  <div><b>About</b><a href="about.html">Our story</a><a href="impact.html">Impact</a><a href="partner.html">Partner with us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+</div></footer>
+<script type="module" src="assets/js/pages/join.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop & Swap Ghana: drop clothes, earn points, shop remade fashion</title>
+<meta name="description" content="Find a checked hub in Accra, Kumasi, Takoradi, Cape Coast or Koforidua to drop or swap clothes, earn points, and buy bags and clothing remade by local tailors and upcyclers.">
+<meta name="claude:search" content="A multi-page website and marketplace for a Ghana clothes drop, swap and upcycling network. People join, earn points for clothes dropped at hubs, browse a map of hubs with their director and lead, buy remade bags and clothing from local makers, and redeem points for credit, vouchers and perks. Makers list products and staff confirm points in a console. White pages with navy type, green buttons and photo cards, like a recycling rewards app crossed with an Etsy-style shop.">
+<meta name="theme-color" content="#0d3c87">
+<meta property="og:title" content="Drop & Swap Ghana: drop clothes, earn points, shop remade fashion">
+<meta property="og:description" content="Find a checked hub in Accra, Kumasi, Takoradi, Cape Coast or Koforidua to drop or swap clothes, earn points, and buy bags and clothing remade by local tailors and upcyclers.">
+<meta property="og:image" content="assets/img/swap-event-1600.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="site-h"><div class="wrap bar">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6c0-3 4-3 4 0s-4 3-4 6M6 24l9-8 9 8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Drop &amp; Swap Ghana</a>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a data-p="market" href="market.html">Marketplace</a>
+    <a data-p="find" href="find.html">Hubs</a>
+    <a data-p="rewards" href="rewards.html">Rewards</a>
+    <a data-p="swaps" href="swaps.html">Swaps</a>
+    <a data-p="sell" href="sell.html">Sell</a>
+    <a data-p="admin" href="admin.html" id="hAdmin" class="hidden">Staff</a>
+    <a class="pts hidden" id="hPts" href="rewards.html"></a>
+    <a class="btn" id="hAcct" href="join.html">Join free</a>
+  </nav>
+</div></header>
+<main id="main">
+<style>
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--s7);align-items:center;padding-top:var(--s7);padding-bottom:var(--s8)}
+.hero h1{margin-bottom:var(--s5)}.hero .lede{margin:0 0 var(--s5)}.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pic{aspect-ratio:5/4}
+.reveal .w{display:inline-block;opacity:0;transform:translateY(10px);animation:wordin .35s var(--ease) forwards}@keyframes wordin{to{opacity:1;transform:none}}
+.facts{display:flex;gap:var(--s6);margin-top:var(--s6);flex-wrap:wrap}.facts b{display:block;font-size:1.9rem;color:var(--brand);line-height:1}.facts span{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:var(--s4);gap:var(--s5)}.hero .pic{order:-1;aspect-ratio:16/11}}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}@media(max-width:860px){.roles{grid-template-columns:1fr}}
+.role{background:var(--bg);border-radius:var(--r3);padding:var(--s5);display:flex;flex-direction:column;gap:6px}.role .pt{font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1}
+.cities{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}@media(max-width:960px){.cities{grid-template-columns:repeat(2,1fr)}}
+.city{position:relative;border-radius:var(--r3);overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;display:block;background:var(--dark)}
+.city img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}.city:hover img{transform:scale(1.04)}
+.city .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;background:rgb(11 27 51/.8)}.city b{font-size:1.2rem;display:block}.city span{font-size:14px;color:#dbe6f8}
+.acc{display:flex;gap:12px;height:420px}.acc a{position:relative;flex:1;border-radius:var(--r3);overflow:hidden;text-decoration:none;color:#fff;transition:flex .35s var(--ease);background:var(--dark)}
+.acc a:hover,.acc a:focus-visible{flex:2.6}.acc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acc .cap{position:absolute;left:0;right:0;bottom:0;padding:18px;background:rgb(11 27 51/.82)}.acc .cap b{font-size:1.3rem;display:block}
+.acc .cap span{display:block;max-height:0;overflow:hidden;opacity:0;transition:opacity .25s,max-height .3s var(--ease);font-size:15px}
+.acc a:hover .cap span,.acc a:focus-visible .cap span{max-height:90px;opacity:1}
+@media(max-width:760px){.acc{flex-direction:column;height:auto}.acc a{min-height:170px}.acc a:hover,.acc a:focus-visible{flex:1}.acc .cap span{max-height:none;opacity:1}}
+.earn{table-layout:fixed}.earn td:last-child{text-align:right;font-weight:700;color:var(--accent);white-space:nowrap;width:8.5em}.earn tr:last-child td{white-space:normal;text-align:left;font-weight:400;color:var(--muted);width:auto}
+.cta{background:var(--brand);color:#fff;border-radius:var(--r4);padding:var(--s7);display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s5);align-items:center}.cta h2{color:#fff}.cta p{color:#dbe6f8}
+@media(max-width:760px){.cta{grid-template-columns:1fr;padding:var(--s6)}}
+</style>
+
+<section class="wrap hero">
+  <div>
+    <h1 class="reveal" id="heroH">Your old clothes are <span class="stitch">worth something</span></h1>
+    <p class="lede">Drop or swap them at a checked hub and earn points. Spend the points on bags, jackets and repairs made by tailors and upcyclers near you.</p>
+    <div class="acts"><a class="btn" href="join.html">Join free</a><a class="btn quiet" href="market.html">Shop the marketplace</a></div>
+    <div class="facts"><div><b class="num" data-count id="fHubs">0</b><span>hubs on the map</span></div><div><b class="num" data-count id="fMakers">0</b><span>makers selling</span></div><div><b class="num" data-count id="fKept">0</b><span>garments kept in use</span></div></div>
+  </div>
+  <figure class="pic" style="margin:0"><img src="assets/img/swap-event-1600.webp" srcset="assets/img/swap-event-800.webp 800w, assets/img/swap-event-1600.webp 1600w" sizes="(max-width:860px) 100vw, 55vw" alt="People swapping clothes at an outdoor Drop and Swap stall with rails of shirts and a sewing table" width="1600" height="900" fetchpriority="high"><figcaption class="ill">Illustration</figcaption></figure>
+</section>
+
+<section class="band tint"><div class="wrap">
+  <div class="sechead"><div><h2>Three ways in</h2><p class="muted">Everyone earns points. Points become marketplace credit, vouchers or workshop seats.</p></div><a class="more" href="rewards.html">How points work <span>→</span></a></div>
+  <div class="roles">
+    <div class="role"><span class="pt">Drop</span><h3>Bring clothes to a hub</h3><p class="muted" style="margin:0">The hub lead counts them, scans your member card and adds your points.</p><a class="more" href="find.html">Find a hub <span>→</span></a></div>
+    <div class="role"><span class="pt">Make</span><h3>Sell what you remake</h3><p class="muted" style="margin:0">Tailors and upcyclers list products, take orders and earn points on every sale.</p><a class="more" href="sell.html">Sell with us <span>→</span></a></div>
+    <div class="role"><span class="pt">Shop</span><h3>Buy rescued fashion</h3><p class="muted" style="margin:0">Order from makers in your city, pay them on pickup or by MoMo, and use points as credit.</p><a class="more" href="market.html">Shop now <span>→</span></a></div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div class="sechead"><div><h2>Fresh from local makers</h2><p class="muted">Every piece started as clothing someone no longer wore.</p></div><a class="more" href="market.html" style="color:#fff">See the marketplace <span>→</span></a></div>
+  <div class="grid" id="homeProducts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Hubs in five cities</h2><p class="muted">Each hub has a director, a hub lead, set hours and a known next home for the clothes.</p></div><a class="more" href="find.html">Open the map <span>→</span></a></div>
+  <div class="cities" id="homeCities"></div>
+  <p class="small muted" style="margin-top:12px">City photos are AI-generated illustrations of what our hubs will look like.</p>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <div class="sechead"><div><h2>Four routes for one garment</h2><p class="muted">Not every piece can be swapped. Each one still has somewhere to go.</p></div><a class="more" href="bring.html">What to bring <span>→</span></a></div>
+  <div class="acc">
+    <a href="bring.html"><img src="assets/img/route-swap-800.webp" alt="" loading="lazy" width="800" height="450"><div class="cap"><b>Swap</b><span>Clean, dry and wearable. Someone else wears it next.</span></div></a>
+    <a href="bring.html"><img src="assets/img/route-repair-800.webp" alt="" loading="lazy" width="800" height="450"><div class="cap"><b>Repair</b><span>A loose seam or a broken zip. A tailor fixes it in minutes.</span></div></a>
+    <a href="bring.html"><img src="assets/img/route-upcycle-800.webp" alt="" loading="lazy" width="800" height="450"><div class="cap"><b>Upcycle</b><span>Torn but strong fabric becomes bags, jackets and patchwork.</span></div></a>
+    <a href="bring.html"><img src="assets/img/impact-logging-800.webp" alt="" loading="lazy" width="800" height="450"><div class="cap"><b>Sort and recycle</b><span>Worn-through pieces are sorted and kept out of drains and dumps.</span></div></a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>What you earn</h2><p class="muted">Points are added only when a hub lead or a completed order confirms them, so every point stands for real clothes kept in use.</p><a class="btn" href="join.html">Get your member card</a></div>
+  <table class="earn"><tbody id="earnRows"></tbody></table>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="cta">
+  <div><h2>Host a hub or sponsor one</h2><p>Schools, churches, shops and companies can host a hub, fund rewards or brand a drop point. We train the hub lead and report what was collected.</p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn light" href="host.html">Host a hub</a><a class="btn quiet" style="color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff88" href="partner.html">Partner with us</a></div>
+</div></div></section>
+</main>
+<footer class="site-f"><div class="wrap fgrid">
+  <div><b style="color:var(--brand);font-size:1.15rem">Drop &amp; Swap Ghana</b><p class="small muted" style="margin-top:8px">Drop clothes, earn points, shop what local makers remake. A pilot by the Environment &amp; Sustainable Development Lab, The GracedLife Leadership Centre (TGLC), Accra.</p><p class="small muted">Photos on this site are AI-generated illustrations until our first hubs open.</p></div>
+  <div><b>Use it</b><a href="market.html">Marketplace</a><a href="find.html">Hubs map</a><a href="bring.html">What to bring</a><a href="swaps.html">Swaps</a></div>
+  <div><b>Join in</b><a href="join.html">Join free</a><a href="sell.html">Sell with us</a><a href="rewards.html">Rewards</a><a href="host.html">Host a hub</a></div>
+  <div><b>About</b><a href="about.html">Our story</a><a href="impact.html">Impact</a><a href="partner.html">Partner with us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+</div></footer>
+<script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>

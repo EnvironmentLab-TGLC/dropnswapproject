@@ -1,0 +1,29 @@
+<!-- title: My account -->
+<!-- desc: Your Drop & Swap Ghana member card, points, orders and rewards. -->
+<!-- script: account -->
+
+<style>
+.ord{display:grid;grid-template-columns:72px 1fr auto;gap:var(--s4);align-items:center;background:var(--surface);border-radius:var(--r3);padding:var(--s3) var(--s4)}
+.ord img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--surface2)}.ord h3{margin:0 0 4px;font-size:1.05rem}.ord p{margin:0;font-size:15px}
+.ord .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:620px){.ord{grid-template-columns:56px 1fr}.ord img{width:56px;height:56px}.ord .acts{grid-column:1/-1;justify-content:flex-start}}
+.stack{display:flex;flex-direction:column;gap:var(--s3)}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin:var(--s5) 0}
+</style>
+<div class="wrap page">
+  <div class="crumb"><a href="index.html">Home</a> / My account</div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><h1 id="hi">My account</h1><button class="btn quiet" id="out" type="button">Sign out</button></div>
+  <div id="card"></div>
+  <nav class="secnav" aria-label="On this page"><a class="chip" href="#orders" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">My orders</a><a class="chip" href="#sales" id="salesLink" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Orders for me</a><a class="chip" href="#redeemed" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Rewards</a><a class="chip" href="#profile" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Profile</a></nav>
+  <h2 id="orders">My orders</h2><div class="stack" id="bought"></div>
+  <section id="salesSec"><h2 id="sales" style="margin-top:var(--s6)">Orders for me</h2><p class="muted">Accept a request, arrange pickup and payment with the buyer, then mark it completed so you both earn points.</p><div class="stack" id="sold"></div><p style="margin-top:12px"><a class="more" href="sell.html">Manage my listings <span>→</span></a></p></section>
+  <h2 id="redeemed" style="margin-top:var(--s6)">Rewards I asked for</h2><div class="stack" id="reds"></div>
+  <h2 id="profile" style="margin-top:var(--s6)">Profile</h2>
+  <form id="pf" class="card" style="max-width:720px" novalidate>
+    <label for="pName" style="margin-top:0">Full name</label><input id="pName" autocomplete="name">
+    <div class="row2"><div><label for="pPhone">Phone (WhatsApp)</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel"></div><div><label for="pCity">City</label><select id="pCity"></select></div></div>
+    <label for="pMomo">MoMo number for cash rewards (optional)</label><input id="pMomo" type="tel" inputmode="tel">
+    <p style="margin-top:18px"><button class="btn" id="pBtn">Save profile</button></p>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>

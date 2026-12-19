@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewards · Drop & Swap Ghana</title>
+<meta name="description" content="Earn points for every garment you drop, every swap you attend, every repair and every sale. Spend them as marketplace credit, vouchers, workshop seats or, when open, cash via MoMo.">
+<meta name="claude:search" content="A multi-page website and marketplace for a Ghana clothes drop, swap and upcycling network. People join, earn points for clothes dropped at hubs, browse a map of hubs with their director and lead, buy remade bags and clothing from local makers, and redeem points for credit, vouchers and perks. Makers list products and staff confirm points in a console. White pages with navy type, green buttons and photo cards, like a recycling rewards app crossed with an Etsy-style shop.">
+<meta name="theme-color" content="#0d3c87">
+<meta property="og:title" content="Rewards · Drop & Swap Ghana">
+<meta property="og:description" content="Earn points for every garment you drop, every swap you attend, every repair and every sale. Spend them as marketplace credit, vouchers, workshop seats or, when open, cash via MoMo.">
+<meta property="og:image" content="assets/img/swap-event-1600.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="site-h"><div class="wrap bar">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6c0-3 4-3 4 0s-4 3-4 6M6 24l9-8 9 8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Drop &amp; Swap Ghana</a>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a data-p="market" href="market.html">Marketplace</a>
+    <a data-p="find" href="find.html">Hubs</a>
+    <a data-p="rewards" href="rewards.html">Rewards</a>
+    <a data-p="swaps" href="swaps.html">Swaps</a>
+    <a data-p="sell" href="sell.html">Sell</a>
+    <a data-p="admin" href="admin.html" id="hAdmin" class="hidden">Staff</a>
+    <a class="pts hidden" id="hPts" href="rewards.html"></a>
+    <a class="btn" id="hAcct" href="join.html">Join free</a>
+  </nav>
+</div></header>
+<main id="main">
+<style>
+.rw{display:flex;flex-direction:column;gap:8px}.rw .cost{font-size:1.6rem;font-weight:700;color:var(--accent)}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}@media(max-width:900px){.ways{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ways{grid-template-columns:1fr}}
+</style>
+<div class="wrap page">
+  <div class="pagehead">
+    <div><div class="crumb"><a href="index.html">Home</a> / Rewards</div><h1>Clothes in, points out</h1><p class="lede">Every confirmed drop, swap, repair and sale earns points. Spend them on rescued fashion, vouchers and workshop seats.</p></div>
+    <figure class="pic" style="margin:0"><img src="assets/img/rewards-dropbox-1600.webp" srcset="assets/img/rewards-dropbox-800.webp 800w, assets/img/rewards-dropbox-1600.webp 1600w" sizes="(max-width:860px) 100vw, 45vw" alt="Two young people checking points on a phone beside a wooden drop box" width="1600" height="900"><figcaption class="ill">Illustration</figcaption></figure>
+  </div>
+  <div id="card"></div>
+
+  <h2 style="margin-top:var(--s7)">How to earn</h2>
+  <div class="ways" id="earn"></div>
+
+  <h2 style="margin-top:var(--s7)">Spend your points</h2>
+  <div class="grid" id="spend"></div>
+
+  <div class="two" style="margin-top:var(--s7)">
+    <div><h2>Cash via MoMo</h2><div id="cash"></div></div>
+    <div><h2>Your history</h2><div id="hist" class="scroll"></div></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+</main>
+<footer class="site-f"><div class="wrap fgrid">
+  <div><b style="color:var(--brand);font-size:1.15rem">Drop &amp; Swap Ghana</b><p class="small muted" style="margin-top:8px">Drop clothes, earn points, shop what local makers remake. A pilot by the Environment &amp; Sustainable Development Lab, The GracedLife Leadership Centre (TGLC), Accra.</p><p class="small muted">Photos on this site are AI-generated illustrations until our first hubs open.</p></div>
+  <div><b>Use it</b><a href="market.html">Marketplace</a><a href="find.html">Hubs map</a><a href="bring.html">What to bring</a><a href="swaps.html">Swaps</a></div>
+  <div><b>Join in</b><a href="join.html">Join free</a><a href="sell.html">Sell with us</a><a href="rewards.html">Rewards</a><a href="host.html">Host a hub</a></div>
+  <div><b>About</b><a href="about.html">Our story</a><a href="impact.html">Impact</a><a href="partner.html">Partner with us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+</div></footer>
+<script type="module" src="assets/js/pages/rewards.js"></script>
+</body>
+</html>
