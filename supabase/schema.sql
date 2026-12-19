@@ -506,6 +506,12 @@ create policy "read" on public.impact_logs for select using (true);
 create policy "insert" on public.impact_logs for insert with check (public.is_staff());
 create policy "delete" on public.impact_logs for delete using (public.is_admin());
 
+-- Table access for the website (row level security above still decides which rows)
+grant usage on schema public to anon, authenticated;
+grant select on public.settings, public.hubs, public.makers, public.products, public.rewards, public.events, public.impact_logs to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- Functions callable by signed-in users only
 revoke execute on function public.award_points(text,text,int,uuid) from public, anon;
 revoke execute on function public.place_order(uuid,int,int,text,text) from public, anon;
