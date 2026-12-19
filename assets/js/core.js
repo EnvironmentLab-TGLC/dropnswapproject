@@ -177,7 +177,7 @@ const demoApi = {
 
 // ---------- Supabase backend ----------
 let sb = null;
-async function client() { if (sb) return sb; const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm"); sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } }); return sb; }
+async function client() { if (sb) return sb; const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"); sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } }); return sb; }
 const ok = ({ data, error }) => { if (error) throw error; return data; };
 const pub = path => `${SUPABASE_URL}/storage/v1/object/public/products/${path}`;
 const withImages = p => ({ ...p, images: (p.image_paths || []).map(pub) });
