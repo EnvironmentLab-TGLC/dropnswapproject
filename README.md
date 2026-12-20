@@ -27,7 +27,7 @@ Until `assets/js/config.js` has Supabase keys, the site runs in **demo mode**. D
 
 ### 1. Supabase (database and sign-up)
 1. Create a free account at supabase.com, then create a **New project**. Choose the region closest to Ghana (for example West EU, Ireland) and save the database password somewhere safe.
-2. Open **SQL editor**, then **New query**. Paste all of `supabase/migrations/` and press **Run**.
+2. Open **SQL editor**, then **New query**. Paste each file in `supabase/migrations/`, oldest first, and press **Run** after each.
 3. Open **Authentication > URL configuration**. Set the **Site URL** to your Vercel address, for example `https://dropandswap.vercel.app`, and add the same address under **Redirect URLs**.
 4. Open **Project settings > API**. Copy the **Project URL** and the **anon public** key into `assets/js/config.js`.
 
