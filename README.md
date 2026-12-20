@@ -21,13 +21,13 @@ Until `assets/js/config.js` has Supabase keys, the site runs in **demo mode**. D
 | `assets/js/ghana-map.js` | The Ghana outline for the hubs map (Natural Earth, public domain). |
 | `assets/img/` | Illustrations in WebP format: AI-generated, and labelled as illustrations on the site. |
 | `api/ai.js` | The photo check and listing writer, which call Claude. |
-| `supabase/schema.sql` | The whole database: tables, security rules, points functions and storage. |
+| `supabase/migrations/` | The whole database: tables, security rules, points functions and storage. |
 
 ## Launch in five steps (about 30 minutes)
 
 ### 1. Supabase (database and sign-up)
 1. Create a free account at supabase.com, then create a **New project**. Choose the region closest to Ghana (for example West EU, Ireland) and save the database password somewhere safe.
-2. Open **SQL editor**, then **New query**. Paste all of `supabase/schema.sql` and press **Run**.
+2. Open **SQL editor**, then **New query**. Paste all of `supabase/migrations/` and press **Run**.
 3. Open **Authentication > URL configuration**. Set the **Site URL** to your Vercel address, for example `https://dropandswap.vercel.app`, and add the same address under **Redirect URLs**.
 4. Open **Project settings > API**. Copy the **Project URL** and the **anon public** key into `assets/js/config.js`.
 
@@ -68,3 +68,8 @@ From then on, admins give other people roles in **Staff > People**, using the me
 
 ## Editing
 Change any page in `src/pages/`, run `python3 build.py`, then commit. Vercel redeploys automatically.
+
+## Automation: Claude → GitHub → Vercel and Supabase
+- **Site:** every push to `main` on GitHub deploys to Vercel automatically.
+- **Database:** connect the Supabase GitHub integration (Supabase dashboard > Project settings > Integrations > GitHub). Choose this repository, set the Supabase directory to `supabase`, the production branch to `main`, and switch on deploy to production. From then on, every new file in `supabase/migrations/` is applied to the live database when it reaches `main`.
+- **Sample data:** `supabase/sample/sample_data.sql` adds fictional hubs, makers, products, orders, points and rewards to demonstrate the platform. Run it by hand in the SQL editor. `remove_sample_data.sql` deletes all of it before launch. It is never run automatically.

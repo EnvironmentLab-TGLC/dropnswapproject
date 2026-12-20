@@ -179,7 +179,8 @@ const demoApi = {
 let sb = null;
 async function client() { if (sb) return sb; const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"); sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } }); return sb; }
 const ok = ({ data, error }) => { if (error) throw error; return data; };
-const pub = path => `${SUPABASE_URL}/storage/v1/object/public/products/${path}`;
+// Uploaded photos live in Supabase Storage; sample data may point at the site's own illustrations (assets/...).
+const pub = path => /^(https:\/\/|assets\/)/.test(path) ? path : `${SUPABASE_URL}/storage/v1/object/public/products/${path}`;
 const withImages = p => ({ ...p, images: (p.image_paths || []).map(pub) });
 let cachedUser;
 const liveApi = {
@@ -192,7 +193,7 @@ const liveApi = {
   async updateMe(f) { const c = await client(); ok(await c.from("profiles").update(f).eq("id", cachedUser.id)); },
   async settings() { const c = await client(); const rows = ok(await c.from("settings").select("key,value")); return Object.fromEntries(rows.map(r => [r.key, r.value])); },
   async saveSetting(k, v) { const c = await client(); ok(await c.from("settings").update({ value: v }).eq("key", k)); },
-  async hubs(all = false) { const c = await client(); let q = c.from("hubs").select("*").order("city"); if (!all) q = q.eq("status", "live"); return ok(await q).map(h => ({ ...h, image: null })); },
+  async hubs(all = false) { const c = await client(); let q = c.from("hubs").select("*").order("city"); if (!all) q = q.eq("status", "live"); return ok(await q).map(h => ({ ...h, image: /^(https:\/\/|assets\/)/.test(h.image_url || "") ? h.image_url : null })); },
   async saveHub(h) { const c = await client(); ok(h.id ? await c.from("hubs").update(h).eq("id", h.id) : await c.from("hubs").insert(h)); },
   async makers() { const c = await client(); return ok(await c.from("makers").select("*").eq("approved", true).order("business_name")); },
   async allMakers() { const c = await client(); return ok(await c.from("makers").select("*").order("created_at", { ascending: false })); },
