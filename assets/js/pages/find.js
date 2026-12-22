@@ -1,4 +1,4 @@
-import { api, initPage, $, $$, esc, SERVICES, cityChips, chipRow, serviceWords, mapsLink, waLink, skeleton, qs, DEMO } from "../core.js";
+import { api, initPage, $, $$, esc, SERVICES, cityChips, chipRow, serviceWords, mapsLink, waLink, skeleton, qs, DEMO, emptyState } from "../core.js";
 import { GHANA, project } from "../ghana-map.js";
 await initPage();
 const st = { city: qs("city") || "All", svc: "all", sel: null };
@@ -27,7 +27,9 @@ function select(id, scroll) { st.sel = id; $$("#map .pin").forEach(g => g.classL
 function render() {
   const l = filtered(); drawMap(l);
   $("#count").textContent = hubs.length ? `${l.length} of ${hubs.length} hubs` : "";
-  $("#list").innerHTML = l.length ? l.map(card).join("") : `<div class="empty"><h3>${hubs.length ? "No hub matches yet" : "The first hubs are being checked"}</h3><p class="muted">${hubs.length ? "Try another city or service." : "Our Lab is confirming hosts in Accra first, then Kumasi, Takoradi, Cape Coast and Koforidua."}</p></div>`;
+  $("#list").innerHTML = l.length ? l.map(card).join("") : hubs.length
+    ? emptyState({ art: "search", title: "No hub matches yet", text: "Try another city or service. New hubs open as hosts sign up.", actions: [{ href: "find.html", label: "Show all hubs" }], small: true })
+    : emptyState({ art: "pin", title: "The first hubs are being checked", text: "Our Lab is confirming hosts in Accra first, then Kumasi, Takoradi, Cape Coast and Koforidua.", actions: [{ href: "host.html", label: "Suggest a hub" }], small: true });
   $$(".hub").forEach(c => c.onclick = e => { if (!e.target.closest("a")) select(c.dataset.id, false); });
 }
 render();

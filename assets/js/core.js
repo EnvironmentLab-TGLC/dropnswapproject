@@ -265,3 +265,19 @@ export function memberCard(el, me, rate) {
   const draw = (n = 0) => { if (!window.qrcode) return n < 40 && setTimeout(() => draw(n + 1), 200); const q = qrcode(0, "M"); q.addData(me.member_code); q.make(); box.innerHTML = q.createImgTag(4, 0); box.querySelector("img").alt = "QR code for " + me.member_code; };
   draw();
 }
+
+// ---------- empty states ----------
+// Small line drawings in the brand colour; the stitched gold line is the site's one creative highlight.
+const STITCH = `stroke="#ffbf37" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"`;
+const ART = {
+  rail: `<path d="M18 22h96" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M24 22v74M108 22v74M14 96h20M98 96h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g class="swing"><path d="M66 22v8a6 6 0 1 1-6 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M66 36l-22 14h44z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M50 50h32l-4 32H54z" fill="currentColor" opacity=".14"/><path d="M52 64h28" ${STITCH}/></g>`,
+  pin: `<path d="M14 30l32-10 40 10 32-10v62l-32 10-40-10-32 10z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity=".08" stroke-linejoin="round"/><path d="M46 20v62M86 30v62" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M24 70c14-12 30 6 46-6s26-4 36-14" ${STITCH}/><path d="M66 12c-11 0-18 8-18 17 0 13 18 29 18 29s18-16 18-29c0-9-7-17-18-17z" fill="currentColor"/><circle cx="66" cy="29" r="6" fill="var(--surface)"/>`,
+  calendar: `<rect x="24" y="22" width="84" height="72" rx="12" stroke="currentColor" stroke-width="3.5" fill="currentColor" fill-opacity=".08"/><path d="M24 42h84" stroke="currentColor" stroke-width="3.5"/><path d="M44 14v16M88 14v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M50 60l-8 8 8 8M82 60l8 8-8 8M44 68h44" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 86h68" ${STITCH}/>`,
+  bag: `<path d="M30 40h72l-6 56H36z" stroke="currentColor" stroke-width="3.5" fill="currentColor" fill-opacity=".08" stroke-linejoin="round"/><path d="M50 40v-6a16 16 0 0 1 32 0v6" stroke="currentColor" stroke-width="3.5" fill="none"/><path d="M34 60h64" ${STITCH}/>`,
+  gift: `<rect x="26" y="44" width="80" height="50" rx="8" stroke="currentColor" stroke-width="3.5" fill="currentColor" fill-opacity=".08"/><rect x="20" y="32" width="92" height="16" rx="6" stroke="currentColor" stroke-width="3.5" fill="none"/><path d="M66 32v62" ${STITCH}/><path d="M66 32c-6-14-24-16-24-6s18 6 24 6zM66 32c6-14 24-16 24-6s-18 6-24 6z" stroke="currentColor" stroke-width="3" fill="none"/>`,
+  search: `<circle cx="56" cy="48" r="26" stroke="currentColor" stroke-width="4" fill="currentColor" fill-opacity=".08"/><path d="M75 67l22 22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M42 48h28" ${STITCH}/>`,
+};
+export function emptyState({ art = "rail", title, text = "", actions = [], small = false }) {
+  const acts = actions.map(a => a.href ? `<a class="btn${a.quiet ? " quiet" : ""}${small ? " sm" : ""}" href="${esc(a.href)}">${esc(a.label)}</a>` : `<button class="btn${a.quiet ? " quiet" : ""}${small ? " sm" : ""}" type="button" data-empty-act="${esc(a.id)}">${esc(a.label)}</button>`).join("");
+  return `<div class="empty fade${small ? " sm" : ""}"><svg class="art" viewBox="0 0 132 104" aria-hidden="true">${ART[art] || ART.rail}</svg><h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ""}${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
+}

@@ -1,4 +1,4 @@
-import { api, initPage, $, CATEGORIES, CITIES, chipRow, options, productCard, skeleton, reduce, qs } from "../core.js";
+import { api, initPage, $, CATEGORIES, CITIES, chipRow, options, productCard, skeleton, reduce, qs, emptyState } from "../core.js";
 await initPage();
 const st = { cat: qs("cat") || "All", city: qs("city") || "All", q: "", sort: "new" };
 chipRow($("#cats"), [["All", "Everything"], ...CATEGORIES.map(c => [c, c])], st.cat, v => { st.cat = v; render(); });
@@ -14,7 +14,10 @@ function render() {
   l.sort((a, b) => st.sort === "low" ? a.price_ghs - b.price_ghs : st.sort === "high" ? b.price_ghs - a.price_ghs : 0);
   l.sort((a, b) => (a.status === "sold_out") - (b.status === "sold_out"));
   $("#count").textContent = all.length ? `${l.length} of ${all.length} products` : "";
-  $("#list").innerHTML = l.length ? l.map(productCard).join("") : `<div class="empty"><h3>${all.length ? "Nothing matches that yet" : "The first products are on their way"}</h3><p class="muted">${all.length ? "Try another category or city." : "Makers are setting up their shops."}</p><a class="btn" href="sell.html">Sell with us</a></div>`;
+  $("#list").innerHTML = l.length ? l.map(productCard).join("") : all.length
+    ? emptyState({ art: "search", title: "Nothing matches that yet", text: "Try another category or city, or clear your search to see every product.", actions: [{ id: "clear", label: "Show everything" }] })
+    : emptyState({ art: "rail", title: "The first products are on their way", text: "Makers are setting up their shops. Are you a tailor or upcycler? List what you make and be among the first sellers.", actions: [{ href: "sell.html", label: "Sell with us" }, { href: "find.html", label: "Find a hub", quiet: true }] });
+  $("#list [data-empty-act=clear]")?.addEventListener("click", () => { st.cat = "All"; st.city = "All"; st.q = ""; $("#q").value = ""; $("#qClr").classList.add("hidden"); $("#city").value = "All"; chipRow($("#cats"), [["All", "Everything"], ...CATEGORIES.map(c => [c, c])], "All", v => { st.cat = v; render(); }); render(); });
 }
 render();
 addEventListener("claude:export", e => e.detail?.setRows?.("#list", all.map(p => ({ Title: p.title, Category: p.category, Price: p.price_ghs, City: p.city, Maker: p.maker?.business_name }))));

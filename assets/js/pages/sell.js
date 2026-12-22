@@ -1,4 +1,4 @@
-import { api, initPage, $, $$, esc, ghs, CITIES, CATEGORIES, options, toast, busy, errText, fieldErr, checkSvg, DEMO } from "../core.js";
+import { api, initPage, $, $$, esc, ghs, CITIES, CATEGORIES, options, toast, busy, errText, fieldErr, checkSvg, DEMO, emptyState } from "../core.js";
 const me = await initPage();
 const settings = await api.settings();
 $("#commTxt").textContent = `The Lab invoices a ${Math.round(Number(settings.commission_rate) * 100)}% commission on completed sales only. No sale, no fee.`;
@@ -38,7 +38,7 @@ async function renderListings(m, hubs) {
   sec.innerHTML = `<div class="sechead"><div><h2>Your listings</h2><p class="muted">Drafts are only visible to you. ${m.approved ? "" : "You can prepare drafts while you wait for approval."}</p></div><button class="btn" id="newP" type="button">Add a product</button></div><div class="stack" id="mine" style="display:flex;flex-direction:column;gap:12px"></div><div id="editor"></div>`;
   app.append(sec);
   const mine = await api.myProducts();
-  $("#mine").innerHTML = mine.length ? mine.map(p => `<div class="mine fade">${p.images?.[0] ? `<img src="${esc(p.images[0])}" alt="">` : `<img alt="">`}<div><h3>${esc(p.title)}</h3><p class="muted num">${ghs(p.price_ghs)} · ${p.quantity} in stock · <span class="state ${p.status === "live" ? "ok" : ""}">${{ draft: "Draft", live: "Live", sold_out: "Sold out", hidden: "Hidden" }[p.status]}</span></p></div><div class="a" style="display:flex;gap:8px"><button class="btn sm quiet" data-e="${esc(p.id)}">Edit</button><a class="btn sm quiet" href="product.html?id=${encodeURIComponent(p.id)}">View</a></div></div>`).join("") : `<p class="muted">No listings yet. Add your first product.</p>`;
+  $("#mine").innerHTML = mine.length ? mine.map(p => `<div class="mine fade">${p.images?.[0] ? `<img src="${esc(p.images[0])}" alt="">` : `<img alt="">`}<div><h3>${esc(p.title)}</h3><p class="muted num">${ghs(p.price_ghs)} · ${p.quantity} in stock · <span class="state ${p.status === "live" ? "ok" : ""}">${{ draft: "Draft", live: "Live", sold_out: "Sold out", hidden: "Hidden" }[p.status]}</span></p></div><div class="a" style="display:flex;gap:8px"><button class="btn sm quiet" data-e="${esc(p.id)}">Edit</button><a class="btn sm quiet" href="product.html?id=${encodeURIComponent(p.id)}">View</a></div></div>`).join("") : emptyState({ art: "rail", title: "No listings yet", text: "Add your first product with a clear daylight photo. You can keep it as a draft until you are ready.", small: true });
   $("#newP").onclick = () => editor(null, m, hubs);
   $$("[data-e]").forEach(b => b.onclick = () => editor(mine.find(p => p.id === b.dataset.e), m, hubs));
 }

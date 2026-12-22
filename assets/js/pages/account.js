@@ -1,4 +1,4 @@
-import { api, initPage, $, $$, esc, ghs, fmtDate, toast, busy, errText, memberCard, CITIES, options, waLink } from "../core.js";
+import { api, initPage, $, $$, esc, ghs, fmtDate, toast, busy, errText, memberCard, CITIES, options, waLink, emptyState } from "../core.js";
 const me = await initPage({ needAuth: true });
 if (me) {
   const settings = await api.settings();
@@ -21,13 +21,13 @@ if (me) {
   };
   const load = async () => {
     const { bought, sold } = await api.myOrders();
-    $("#bought").innerHTML = bought.length ? bought.map(o => row(o, "bought")).join("") : `<p class="muted">No orders yet. <a href="market.html">Visit the marketplace</a></p>`;
+    $("#bought").innerHTML = bought.length ? bought.map(o => row(o, "bought")).join("") : emptyState({ art: "bag", title: "No orders yet", text: "Products remade from rescued clothes, from makers near you.", actions: [{ href: "market.html", label: "Visit the marketplace" }], small: true });
     const maker = await api.myMaker();
     $("#salesSec").classList.toggle("hidden", !maker); $("#salesLink").classList.toggle("hidden", !maker);
-    $("#sold").innerHTML = sold.length ? sold.map(o => row(o, "sold")).join("") : `<p class="muted">No orders for you yet.</p>`;
+    $("#sold").innerHTML = sold.length ? sold.map(o => row(o, "sold")).join("") : emptyState({ art: "rail", title: "No orders for you yet", text: "Share your product links on WhatsApp to bring in your first buyers.", actions: [{ href: "sell.html", label: "Manage my listings", quiet: true }], small: true });
     $$("[data-o]").forEach(b => b.onclick = async () => { const label = { accepted: "Accepting…", declined: "Declining…", completed: "Completing…", cancelled: "Cancelling…" }[b.dataset.s]; try { await busy(b, label, () => api.updateOrder(b.dataset.o, b.dataset.s)); toast(b.dataset.s === "completed" ? "Completed. Points added for you and the buyer." : "Updated"); load(); } catch (err) { toast(errText(err)); } });
   };
   load();
   const reds = await api.myRedemptions();
-  $("#reds").innerHTML = reds.length ? reds.map(r => `<div class="ord" style="grid-template-columns:1fr auto"><div><h3>${esc(r.title)}</h3><p class="muted num">${r.points} points · ${esc(fmtDate(r.created_at))}</p></div><span class="state ${r.status === "fulfilled" ? "ok" : r.status === "rejected" ? "no" : ""}">${r.status === "requested" ? "Being processed" : r.status === "fulfilled" ? "Sent" : "Refunded"}</span></div>`).join("") : `<p class="muted">None yet. <a href="rewards.html">See rewards</a></p>`;
+  $("#reds").innerHTML = reds.length ? reds.map(r => `<div class="ord" style="grid-template-columns:1fr auto"><div><h3>${esc(r.title)}</h3><p class="muted num">${r.points} points · ${esc(fmtDate(r.created_at))}</p></div><span class="state ${r.status === "fulfilled" ? "ok" : r.status === "rejected" ? "no" : ""}">${r.status === "requested" ? "Being processed" : r.status === "fulfilled" ? "Sent" : "Refunded"}</span></div>`).join("") : emptyState({ art: "gift", title: "No rewards yet", text: "Spend your points on credit, vouchers and workshop seats.", actions: [{ href: "rewards.html", label: "See rewards" }], small: true });
 }

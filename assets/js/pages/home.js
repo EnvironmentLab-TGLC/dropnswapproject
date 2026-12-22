@@ -1,4 +1,4 @@
-import { api, initPage, $, esc, productCard, popCount, reduce, skeleton } from "../core.js";
+import { api, initPage, $, esc, productCard, popCount, reduce, skeleton, emptyState } from "../core.js";
 await initPage();
 
 // hero word reveal
@@ -10,7 +10,7 @@ const kept = impact.filter(l => ["dropped", "swapped", "repaired", "remade"].inc
 popCount($("#fHubs"), hubs.length); popCount($("#fMakers"), makers.length); popCount($("#fKept"), kept);
 
 const live = products.filter(p => p.status === "live").slice(0, 4);
-$("#homeProducts").innerHTML = live.length ? live.map(productCard).join("") : `<div class="empty" style="background:#132038"><h3 style="color:#fff">The first products are on their way</h3><p class="muted">Makers are setting up their shops.</p><a class="btn" href="sell.html">Sell with us</a></div>`;
+$("#homeProducts").innerHTML = live.length ? live.map(productCard).join("") : emptyState({ art: "rail", title: "The first products are on their way", text: "Local tailors and upcyclers are setting up their shops. Bags, jackets and repairs made from rescued clothes will appear here.", actions: [{ href: "sell.html", label: "Sell with us" }, { href: "join.html", label: "Join free", quiet: true }] });
 
 const CITY = ["Accra", "Kumasi", "Takoradi", "Cape Coast", "Koforidua"];
 const img = c => `assets/img/city-${c.toLowerCase().replace(" ", "-")}-800.webp`;
